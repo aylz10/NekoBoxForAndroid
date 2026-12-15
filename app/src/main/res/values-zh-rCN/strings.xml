@@ -102,6 +102,8 @@
     <string name="auto_connect_summary">手机启动或更新后代理会自动重新连接</string>
     <string name="auto_start">自动启动</string>
     <string name="auto_start_summary">每次启动应用时自动连接</string>
+    <string name="hide_in_recents">后台隐藏</string>
+    <string name="hide_in_recents_summary">开启后，应用进入后台时会自动从最近任务中隐藏</string>
     <string name="direct_boot_aware">允许在解锁前启动</string>
     <string name="direct_boot_aware_summary">您正在使用的服务器可能会受到更少的保护</string>
     <!-- notification category -->

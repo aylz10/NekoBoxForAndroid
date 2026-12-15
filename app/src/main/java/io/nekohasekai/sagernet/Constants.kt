@@ -9,6 +9,7 @@ object Key {
 
     const val PERSIST_ACROSS_REBOOT = "isAutoConnect"
     const val AUTO_START = "autoStart"
+    const val HIDE_IN_RECENTS = "hideInRecents"
 
     const val APP_EXPERT = "isExpert"
     const val APP_THEME = "appTheme"

@@ -154,6 +154,7 @@ object DataStore : OnPreferenceDataStoreChangeListener {
 
     val persistAcrossReboot by configurationStore.boolean(Key.PERSIST_ACROSS_REBOOT) { false }
     val autoStart by configurationStore.boolean(Key.AUTO_START) { false }
+    val hideInRecents by configurationStore.boolean(Key.HIDE_IN_RECENTS) { false }
 
     var appendHttpProxy by configurationStore.boolean(Key.APPEND_HTTP_PROXY)
     var connectionTestURL by configurationStore.string(Key.CONNECTION_TEST_URL) { CONNECTION_TEST_URL }

@@ -186,6 +186,8 @@
     <string name="auto_connect_summary">Enable proxy on startup/app update if it was running before</string>
     <string name="auto_start">Auto Start</string>
     <string name="auto_start_summary">Connect automatically every time the app starts</string>
+    <string name="hide_in_recents">Hide in Background</string>
+    <string name="hide_in_recents_summary">Hide the app from the recent tasks list when it goes to the background</string>
     <string name="direct_boot_aware">Allow Toggling in Lock Screen</string>
     <string name="direct_boot_aware_summary">Your selected profile information will be less
         protected</string>

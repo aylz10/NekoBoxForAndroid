@@ -14,6 +14,12 @@
             app:key="autoStart"
             app:summary="@string/auto_start_summary"
             app:title="@string/auto_start" />
+        <SwitchPreference
+            app:defaultValue="false"
+            app:icon="@drawable/ic_baseline_visibility_off_24"
+            app:key="hideInRecents"
+            app:summary="@string/hide_in_recents_summary"
+            app:title="@string/hide_in_recents" />
         <moe.matsuri.nb4a.ui.ColorPickerPreference
             android:title="@string/theme"
             app:icon="@drawable/ic_baseline_color_lens_24"

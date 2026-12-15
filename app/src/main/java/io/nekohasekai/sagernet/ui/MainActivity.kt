@@ -2,6 +2,7 @@ package io.nekohasekai.sagernet.ui
 
 import android.Manifest.permission.POST_NOTIFICATIONS
 import android.annotation.SuppressLint
+import android.app.ActivityManager
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -14,6 +15,7 @@ import androidx.activity.addCallback
 import androidx.annotation.IdRes
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.getSystemService
 import androidx.preference.PreferenceDataStore
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.navigation.NavigationView
@@ -439,6 +441,7 @@ class MainActivity : ThemedActivity(),
     override fun onPreferenceDataStoreChanged(store: PreferenceDataStore, key: String) {
         when (key) {
             Key.SERVICE_MODE -> onBinderDied()
+            Key.HIDE_IN_RECENTS -> applyRecentsVisibility()
             Key.PROXY_APPS, Key.BYPASS_MODE, Key.INDIVIDUAL -> {
                 if (DataStore.serviceState.canStop) {
                     snackbar(getString(R.string.need_reload)).setAction(R.string.apply) {
@@ -452,6 +455,21 @@ class MainActivity : ThemedActivity(),
     override fun onStart() {
         connection.updateConnectionId(SagerConnection.CONNECTION_ID_MAIN_ACTIVITY_FOREGROUND)
         super.onStart()
+        applyRecentsVisibility()
+    }
+
+    private fun applyRecentsVisibility() {
+        val activityManager = getSystemService<ActivityManager>() ?: return
+        val hide = DataStore.hideInRecents
+        activityManager.appTasks.firstOrNull { task ->
+            val info = task.taskInfo ?: return@firstOrNull false
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                info.taskId == taskId
+            } else {
+                @Suppress("DEPRECATION")
+                info.id == taskId
+            }
+        }?.setExcludeFromRecents(hide)
     }
 
     override fun onStop() {
