@@ -57,6 +57,7 @@ class MainActivity : ThemedActivity(),
 
     lateinit var binding: LayoutMainBinding
     lateinit var navigation: NavigationView
+    private var pendingAutoStart = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -95,6 +96,8 @@ class MainActivity : ThemedActivity(),
 
         setContentView(binding.root)
         changeState(BaseService.State.Idle)
+        pendingAutoStart = savedInstanceState == null && DataStore.autoStart &&
+                DataStore.selectedProxy > 0
         connection.connect(this, this)
         DataStore.configurationStore.registerChangeListener(this)
         GroupManager.userInterface = GroupInterfaceAdapter(this)
@@ -383,13 +386,23 @@ class MainActivity : ThemedActivity(),
     }
 
     val connection = SagerConnection(SagerConnection.CONNECTION_ID_MAIN_ACTIVITY_FOREGROUND, true)
-    override fun onServiceConnected(service: ISagerNetService) = changeState(
-        try {
-            BaseService.State.values()[service.state]
-        } catch (_: RemoteException) {
-            BaseService.State.Idle
+    override fun onServiceConnected(service: ISagerNetService) {
+        changeState(
+            try {
+                BaseService.State.values()[service.state]
+            } catch (_: RemoteException) {
+                BaseService.State.Idle
+            }
+        )
+        if (pendingAutoStart) {
+            pendingAutoStart = false
+            if (!DataStore.serviceState.started && DataStore.selectedProxy > 0) {
+                binding.root.post {
+                    if (!isFinishing && !isDestroyed) connect.launch(null)
+                }
+            }
         }
-    )
+    }
 
     override fun onServiceDisconnected() = changeState(BaseService.State.Idle)
     override fun onBinderDied() {
